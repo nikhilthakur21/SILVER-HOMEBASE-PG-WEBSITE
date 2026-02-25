@@ -9,11 +9,6 @@ export const siteConfig = {
     address: "Rutugandh Bld, Near PK International School, Near Tressa, BRT ROAD, Pimple Saudagar, Maharashtra 411027",
     mapLink: "https://maps.app.goo.gl/qjcaDynx9zF6jzQz5",
   },
-  social: {
-    instagram: "https://instagram.com/silverpg",
-    facebook: "https://facebook.com/silverpg",
-    whatsapp: "https://wa.me/9876543210",
-  },
   nav: [
     { label: "Home",      href: "/" },
     { label: "About",     href: "/about" },

@@ -3,6 +3,9 @@ import HeroSection from "@/components/Herosection";
 import StatsSection from "@/components/StatsSection";
 import NearbySection from '@/components/Nearbysection';
 import AmenitiesSection from '@/components/Amenitiessection';
+import Testimonials from '@/components/Testimonials';
+import RoomsSection from '@/components/Roomssection';
+import FaqSection from '@/components/FaqSection';
 
 
 // 1. Metadata: The single most important thing for SEO
@@ -29,6 +32,18 @@ export default function HomePage() {
       </section>
       <section id="amenities">
           <AmenitiesSection />
+      </section>
+
+      <section id="rooms">
+        <RoomsSection />
+      </section>
+
+      <section id="testimonials">
+        <Testimonials />
+      </section>
+
+      <section>
+        <FaqSection/>
       </section>
      
     </main>

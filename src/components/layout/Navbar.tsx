@@ -9,70 +9,61 @@ import { cn } from "@/lib/utils";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
-
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   useEffect(() => {
     setIsOpen(false);
   }, [pathname]);
 
   return (
-    <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        isScrolled
-          ? "bg-white border-b border-gray-100 shadow-sm py-3"
-          : "bg-transparent py-5"
-      )}
-    >
-      <div className="mx-auto max-w-7xl px-6 flex items-center justify-between">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-purple-100 shadow-sm">
+
+      <div className="mx-auto max-w-7xl px-6 md:px-20  lg:md:px-20 h-20 flex items-center justify-between">
 
         {/* Logo */}
         <Link href="/" className="flex flex-col leading-none">
-          <span className={cn(
-            "text-base font-black tracking-widest leading-none transition-colors duration-300",
-            isScrolled ? "text-zinc-800" : "text-zinc-800"
-          )}>
+          <span className="text-lg font-extrabold tracking-wider text-purple-900">
             SILVER HOMEBASE
           </span>
-          <span className="text-[10px] font-bold text-purple-600 uppercase tracking-[0.2em] mt-1">
+          <span className="text-[10px] font-semibold text-purple-800 uppercase tracking-[0.3em] mt-1">
             Executive Girls PG
           </span>
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden lg:flex items-center gap-1 rounded-2xl p-1">
+        <nav className="hidden lg:flex items-center gap-8">
           {siteConfig.nav.map((item) => {
+            const isActive = pathname === item.href;
             const isContact = item.label.toLowerCase() === "contact";
+
             return (
               <Link
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "px-6 py-2 rounded-xl text-[14px] font-bold transition-all duration-200",
+                  "relative text-[14px] font-semibold transition-colors duration-200",
                   isContact
-                    ? "bg-zinc-800 text-white hover:bg-zinc-900 ml-2"
-                    : pathname === item.href
-                    ? "bg-purple-600 text-white"
-                    : "text-zinc-600 hover:text-purple-600 hover:bg-purple-50"
+                    ? "px-5 py-2 bg-purple-600 text-white rounded-full hover:bg-purple-700 shadow-md shadow-purple-300/40"
+                    : isActive
+                    ? "text-purple-700"
+                    : "text-gray-600 hover:text-purple-600"
                 )}
               >
                 {item.label}
+
+                {/* Underline indicator for active */}
+                {!isContact && isActive && (
+                  <span className="absolute -bottom-2 left-0 right-0 h-[2px] bg-purple-600 rounded-full" />
+                )}
               </Link>
             );
           })}
         </nav>
 
-        {/* Mobile hamburger */}
+        {/* Mobile Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="lg:hidden p-2 rounded-xl text-zinc-800"
+          className="lg:hidden p-2 text-purple-700"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
@@ -81,30 +72,33 @@ export default function Navbar() {
       {/* Mobile Menu */}
       <div
         className={cn(
-          "absolute top-full left-0 right-0 bg-white border-b border-gray-100 shadow-lg px-6 py-4 flex flex-col gap-2 lg:hidden transition-all duration-300",
-          isOpen ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-2 pointer-events-none"
+          "lg:hidden bg-white border-t border-purple-100 transition-all duration-300 overflow-hidden shadow-lg shadow-purple-100/40",
+          isOpen ? "max-h-96 py-4" : "max-h-0"
         )}
       >
-        {siteConfig.nav.map((item) => {
-          const isContact = item.label.toLowerCase() === "contact";
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              onClick={() => setIsOpen(false)}
-              className={cn(
-                "text-base font-bold px-4 py-3 rounded-xl transition-all text-center",
-                isContact
-                  ? "bg-zinc-800 text-white mt-1"
-                  : pathname === item.href
-                  ? "bg-purple-600 text-white"
-                  : "text-zinc-700 hover:bg-purple-50 hover:text-purple-600"
-              )}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
+        <div className="px-6 flex flex-col gap-2">
+          {siteConfig.nav.map((item) => {
+            const isActive = pathname === item.href;
+            const isContact = item.label.toLowerCase() === "contact";
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "text-base font-semibold px-4 py-3 rounded-lg text-center",
+                  isContact
+                    ? "bg-purple-600 text-white mt-2 shadow-md shadow-purple-300/40"
+                    : isActive
+                    ? "bg-purple-50 text-purple-700"
+                    : "text-gray-700 hover:bg-purple-50 hover:text-purple-600"
+                )}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </div>
       </div>
     </header>
   );

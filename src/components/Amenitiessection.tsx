@@ -3,74 +3,72 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import {
-  Wifi, Shield, Zap, Car, UtensilsCrossed, Sparkles,
-  Wind, Truck, Users, BookOpen, Droplets, Sun
+  Wifi,
+  Shield,
+  Zap,
+  Car,
+  UtensilsCrossed,
+  Sparkles,
+  Users,
+  Droplets,
 } from "lucide-react";
 
 const amenities = [
   {
     icon: Wifi,
     title: "High-Speed WiFi",
-    description: "100 Mbps dedicated internet for seamless work & entertainment",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
-    size: "large",
+    description: "100 Mbps dedicated internet",
+    image:
+      "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80",
   },
   {
     icon: Droplets,
     title: "24/7 Hot Water",
-    description: "Instant hot water supply with premium geysers",
-    image: "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80",
-    size: "medium",
+    description: "Premium instant geysers",
+    image:
+      "https://images.unsplash.com/photo-1552321554-5fefe8c9ef14?w=600&q=80",
   },
   {
     icon: Shield,
     title: "24/7 Security",
-    description: "CCTV surveillance & trained security personnel",
-    image: "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=80",
-    size: "medium",
+    description: "CCTV & trained guards",
+    image:
+      "https://images.unsplash.com/photo-1557597774-9d273605dfa9?w=600&q=80",
   },
   {
     icon: UtensilsCrossed,
     title: "Delicious Meals",
-    description: "Hygienic home-style breakfast & dinner included daily",
-    image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80",
-    size: "medium",
+    description: "Home-style breakfast & dinner",
+    image:
+      "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80",
   },
   {
     icon: Sparkles,
-    title: "Daily Housekeeping",
-    description: "Professional cleaning service for common areas",
-    image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80",
-    size: "medium",
+    title: "Housekeeping",
+    description: "Daily cleaning service",
+    image:
+      "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80",
   },
-  
   {
     icon: Users,
     title: "Community Living",
-    description: "Network with like-minded professionals",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80",
-    size: "medium",
-  },
-  {
-    icon: Wind,
-    title: "Air Conditioning",
-    description: "Climate-controlled rooms for year-round comfort",
-    image: "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80",
-    size: "medium",
+    description: "Like-minded professionals",
+    image:
+      "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80",
   },
   {
     icon: Zap,
     title: "Power Backup",
-    description: "24/7 uninterrupted power supply guaranteed",
-    image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80",
-    size: "medium",
+    description: "24/7 uninterrupted supply",
+    image:
+      "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=600&q=80",
   },
   {
     icon: Car,
     title: "Parking",
-    description: "Two-wheeler parking available within premises",
-    image: "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=600&q=80",
-    size: "medium",
+    description: "Two-wheeler parking",
+    image:
+      "https://images.unsplash.com/photo-1506521781263-d8422e82f27a?w=600&q=80",
   },
 ];
 
@@ -80,17 +78,16 @@ const variants = {
     opacity: 1,
     y: 0,
     transition: {
-      delay: i * 0.1,
-      duration: 0.8,
-      // Add "as const" right here
-      ease: [0.22, 1, 0.36, 1] as const, 
+      delay: i * 0.08,
+      duration: 0.6,
+      ease: [0.22, 1, 0.36, 1] as const,
     },
   }),
 };
 
-function AmenityCard({ item, index }: { item: typeof amenities[0]; index: number }) {
+function AmenityCard({ item, index }: any) {
   const ref = useRef(null);
-  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const inView = useInView(ref, { once: true, margin: "-60px" });
 
   return (
     <motion.div
@@ -99,106 +96,58 @@ function AmenityCard({ item, index }: { item: typeof amenities[0]; index: number
       variants={variants}
       initial="hidden"
       animate={inView ? "visible" : "hidden"}
-      className="group relative rounded-[1.5rem] overflow-hidden cursor-default shadow-[0_4px_24px_rgba(0,0,0,0.07)] hover:shadow-[0_20px_50px_rgba(109,40,217,0.18)] transition-shadow duration-500"
-      style={{ height: item.size === "large" ? "320px" : "260px" }}
+      className="group relative rounded-2xl overflow-hidden shadow-md transition duration-300 hover:shadow-lg"
+      style={{ height: "220px" }}
     >
       {/* Image */}
       <img
         src={item.image}
         alt={item.title}
-        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+        className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
       />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
 
-      {/* Base gradient */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
-
-      {/* Purple hover overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-purple-900/70 via-purple-900/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-      {/* Icon top-left */}
+      {/* Icon */}
       <div className="absolute top-4 left-4">
-        <div className="flex items-center justify-center w-10 h-10 rounded-xl bg-black/30 backdrop-blur-md border border-white/15 text-purple-300 group-hover:bg-purple-600/60 group-hover:border-purple-400/40 transition-all duration-400">
-          <item.icon size={18} strokeWidth={1.8} />
+        <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-white/40 backdrop-blur-sm border border-white/10 text-white transition">
+          <item.icon size={16} strokeWidth={1.8} />
         </div>
       </div>
 
       {/* Bottom content */}
-      <div className="absolute bottom-0 left-0 right-0 p-5">
-        <h3 className="text-white font-display font-bold text-xl leading-tight mb-1.5 group-hover:text-purple-200 transition-colors duration-300">
+      <div className="absolute bottom-0 left-0 right-0 p-4">
+        <h3 className="text-white font-semibold font-sans text-lg mb-1">
           {item.title}
         </h3>
-        <p className="text-white/55 text-xs font-medium leading-relaxed group-hover:text-purple-200/70 transition-colors duration-300 max-w-[85%]">
+        <p className="text-white/60 text-xs leading-relaxed">
           {item.description}
         </p>
-
-        {/* Animated line */}
-        <motion.div
-          className="mt-3 h-[1.5px] bg-gradient-to-r from-purple-400 to-purple-600/0 rounded-full"
-          initial={{ width: 0 }}
-          whileHover={{ width: "100%" }}
-          transition={{ duration: 0.4 }}
-        />
       </div>
     </motion.div>
   );
 }
 
 export default function AmenitiesSection() {
-  const headerRef = useRef(null);
-  const headerInView = useInView(headerRef, { once: true, margin: "-60px" });
-
   return (
-    <section className="relative  bg-[#FAF9F6] overflow-hidden">
-
-      {/* Dot grid background */}
-      <div
-        className="absolute inset-0 opacity-[0.018]"
-        style={{
-          backgroundImage: `radial-gradient(circle, rgba(109,40,217,1) 1px, transparent 1px)`,
-          backgroundSize: "36px 36px",
-        }}
-      />
-
-      <div className="relative mx-auto max-w-7xl px-6">
-
+    <section className="relative py-15 bg-[#EEF0F2] overflow-hidden">
+      <div className="mx-auto max-w-6xl px-6">
         {/* Header */}
-        <motion.div
-          ref={headerRef}
-          initial={{ opacity: 0, y: 30 }}
-          animate={headerInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-16"
-        >
-          <p className="text-[11px] font-bold uppercase tracking-[0.35em] text-purple-500 mb-3 mt-10">
+        <div className="text-center mb-14">
+          <p className="text-[11px] font-bold uppercase tracking-[0.35em] text-purple-500 mb-3">
             What We Offer
           </p>
-          <h2 className="text-4xl md:text-6xl font-display font-bold text-[#1a0b2e] leading-tight">
+          <h2 className="text-3xl md:text-5xl font-sans font-bold text-[#1a0b2e]">
             Premium Amenities
           </h2>
-          <p className="mt-4 text-sm text-zinc-400 font-medium max-w-lg mx-auto leading-relaxed">
-            Experience unparalleled comfort with our thoughtfully curated amenities
-            designed for modern professionals.
+          <p className="mt-4 text-sm text-zinc-500 max-w-lg mx-auto">
+            Thoughtfully curated amenities designed for modern professionals.
           </p>
-        </motion.div>
-
-        {/* Masonry-style Grid */}
-        <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {amenities.map((item, index) => (
-            <div key={index} className="break-inside-avoid">
-              <AmenityCard item={item} index={index} />
-            </div>
+            <AmenityCard key={index} item={item} index={index} />
           ))}
         </div>
-
-        {/* Bottom separator */}
-        <div className="mt-20 h-[1px] w-full bg-gradient-to-r from-transparent via-purple-100 to-transparent" />
-        <motion.div
-          initial={{ scaleX: 0 }}
-          whileInView={{ scaleX: 1 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          viewport={{ once: true }}
-          className="mt-20 h-[1px] w-full bg-gradient-to-r from-transparent via-purple-200 to-transparent origin-center"
-        />
       </div>
     </section>
   );

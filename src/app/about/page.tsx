@@ -33,10 +33,10 @@ const values = [
 ];
 
 const milestones = [
-  { year: "", title: "Founded", desc: "Launched in, Pune, as a boutique residence dedicated to professional women."},
-  { year: "", title: "Expanded", desc: "Scaled to 300+ rooms with premium designer renovations." },
-  { year: "", title: "Top Rated", desc: "Achieved 4.9★ on Google Reviews with 200+ happy residents." },
-  { year: "", title: "Recognised", desc: "Named one of Pune's top girls PG accommodations by local housing communities." },
+  { year: "2021", title: "Founded", desc: "Launched in, Pune as a boutique residence dedicated to professional women."},
+  { year: "2022", title: "Expanded", desc: "Scaled to 280+ rooms with premium designer renovations." },
+  { year: "2023", title: "Top Rated", desc: "Achieved 4.7★ on Google Reviews With 200+ five-star reviews across Google" },
+  { year: "2024", title: "Recognised", desc: "Named one of Pune's top girls PG accommodations by local housing communities." },
 ];
 
 const team = [
@@ -149,7 +149,7 @@ export default function AboutPage() {
                 <div className="absolute top-[58%] left-[12%] bg-white rounded-2xl px-5 py-3.5 shadow-[0_8px_30px_rgba(0,0,0,0.12)] border border-purple-50 z-10">
                   <div className="flex items-center gap-2">
                     <Star size={16} className="text-amber-400 fill-amber-400" />
-                    <span className="text-sm font-black text-zinc-800">4.9 Rating</span>
+                    <span className="text-sm font-black text-zinc-800">4.7 Rating</span>
                   </div>
                   <p className="text-[10px] text-zinc-400 font-medium mt-0.5">200+ happy residents</p>
                 </div>
@@ -167,13 +167,13 @@ export default function AboutPage() {
                 </h2>
                 <div className="space-y-4 text-sm text-zinc-500 font-medium leading-relaxed">
                   <p>
-                    Silver Homebase PG was founded in 2018 by Priya Joshi, a Pune-based entrepreneur who noticed a glaring gap in the city's accommodation landscape — there were very few truly safe, clean, and homely options for working women and female students.
+                    Founded in 2021, Silver Homebase PG began with a singular mission: to provide a secure, sophisticated, and truly homely sanctuary for women in Pune. Recognizing a need for high-end executive living, we started with a boutique facility and a focus on uncompromising quality.
                   </p>
                   <p>
-                    What started as a 10-room property in Kothrud has grown into one of Pune's most trusted executive girls PG accommodations — home to over 200 residents who are professionals, students, and dreamers building their futures in the city.
+                    What began as a 100-room property has rapidly evolved. By 2025, we expanded our footprint to over 280+ designer rooms, creating a thriving community of professionals and students.
                   </p>
                   <p>
-                    At Silver Homebase, we don't just offer a place to sleep. We offer a community, a support system, and a space that truly feels like home — because we believe that where you live shapes who you become.
+                   With 300+ five-star reviews across Google and major platforms, Silver Homebase has earned its place as the No. 1 Executive Girls PG in Pune and the PCMC area. We don't just provide accommodation; we shape the lifestyle of the modern woman.
                   </p>
                 </div>
 

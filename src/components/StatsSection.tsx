@@ -14,7 +14,7 @@ const stats = [
   },
   {
     label: "Luxury Rooms",
-    value: "400+",
+    value: "280+",
     icon: Home,
     description: "Designer Interiors",
   },
@@ -26,7 +26,7 @@ const stats = [
   },
   {
     label: "Top Rating",
-    value: "4.9",
+    value: "4.7",
     icon: Star,
     description: "Google Reviews",
   },
@@ -37,7 +37,7 @@ export default function StatsSection() {
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section className="relative py-24 bg-[#FAF9F6] overflow-hidden">
+    <section className="relative py-15 bg-[#FAF9F6] overflow-hidden">
       <div className="mx-auto max-w-6xl px-6" ref={ref}>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-8">
           {stats.map((stat, index) => (
@@ -54,7 +54,7 @@ export default function StatsSection() {
                 "group relative p-8 rounded-[2.5rem] transition-all duration-700",
                 "bg-white border border-purple-100/60",
                 "hover:border-purple-400 hover:shadow-[0_20px_40px_rgba(147,51,234,0.08)] hover:-translate-y-2",
-                "flex flex-col items-center text-center justify-center overflow-hidden"
+                "flex flex-col items-center text-center justify-center overflow-hidden",
               )}
             >
               {/* Hover glow */}
@@ -100,7 +100,6 @@ export default function StatsSection() {
               {/* Corner accent */}
               <div className="absolute top-0 right-0 w-12 h-12 bg-purple-50/40 rounded-bl-[3rem] group-hover:bg-purple-100/60 transition-colors" />
             </motion.div>
-
           ))}
         </div>
         <motion.div
@@ -108,7 +107,7 @@ export default function StatsSection() {
           whileInView={{ scaleX: 1 }}
           transition={{ duration: 1, ease: "easeOut" }}
           viewport={{ once: true }}
-          className="mt-20 h-[1px] w-full bg-gradient-to-r from-transparent via-purple-200 to-transparent origin-center"
+          className="mt-15 h-[1px] w-full bg-gradient-to-r from-transparent via-purple-200 to-transparent origin-center"
         />
       </div>
     </section>
